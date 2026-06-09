@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML Engineer Interview Training – RKInfoTechLLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #0a0a0a;
+    --dark:    #111111;
+    --card:    #161616;
+    --border:  #2a2a2a;
+    --gold:    #f5c842;
+    --gold2:   #e0a800;
+    --pink:    #d45e7a;
+    --pink2:   #b8445f;
+    --white:   #f0f0f0;
+    --muted:   #888;
+    --green:   #4caf89;
+    --blue:    #5b9cf6;
+    --radius:  12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a10 50%, #0a0a0a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .logo-wrap img {
+    height: 60px;
+    width: auto;
+    filter: drop-shadow(0 0 12px rgba(245,200,66,.3));
+  }
+
+  .header-text h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-text p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 70px 40px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,94,122,.08) 0%, transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--pink);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(26px, 4vw, 48px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .hero h2 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── NAV TABS ─── */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--dark);
+    padding: 0 40px;
+    gap: 0;
+    scrollbar-width: none;
+  }
+
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ─── MAIN CONTENT ─── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 50px 40px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── SECTION HEADER ─── */
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sec-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+  }
+
+  .sec-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .sec-meta {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── CONCEPT CARDS ─── */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .concept-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+    opacity: 0;
+    transition: opacity .2s;
+  }
+
+  .concept-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .concept-card:hover::before { opacity: 1; }
+
+  .concept-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--pink);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .concept-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .concept-body {
+    font-size: 13.5px;
+    color: #bbb;
+    line-height: 1.65;
+  }
+
+  .concept-body strong { color: var(--white); }
+
+  /* ─── COMPARISON TABLE ─── */
+  .compare-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  thead tr {
+    background: linear-gradient(135deg, #1e150a, #1a1a0e);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(245,200,66,.04); }
+
+  tbody td {
+    padding: 13px 18px;
+    color: #ccc;
+    vertical-align: top;
+  }
+
+  tbody td:first-child { color: var(--white); font-weight: 600; }
+
+  /* ─── ML TYPES ─── */
+  .ml-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .ml-type-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ml-type-card .type-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 0 var(--radius) 0 80px;
+    opacity: .12;
+  }
+
+  .ml-type-card.supervised .type-accent { background: var(--green); }
+  .ml-type-card.unsupervised .type-accent { background: var(--blue); }
+  .ml-type-card.rl .type-accent { background: var(--pink); }
+
+  .type-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .supervised .type-label { color: var(--green); }
+  .unsupervised .type-label { color: var(--blue); }
+  .rl .type-label { color: var(--pink); }
+
+  .type-title { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+
+  .type-body { font-size: 13px; color: #bbb; margin-bottom: 14px; line-height: 1.6; }
+
+  .type-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Fira Code', monospace;
+  }
+
+  .supervised .tag { background: rgba(76,175,137,.12); color: var(--green); border: 1px solid rgba(76,175,137,.25); }
+  .unsupervised .tag { background: rgba(91,156,246,.12); color: var(--blue); border: 1px solid rgba(91,156,246,.25); }
+  .rl .tag { background: rgba(212,94,122,.12); color: var(--pink); border: 1px solid rgba(212,94,122,.25); }
+
+  /* ─── LIFECYCLE ─── */
+  .lifecycle {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .lifecycle::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 27px;
+    bottom: 27px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--pink));
+  }
+
+  .lc-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 0 28px 0;
+  }
+
+  .lc-num {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .lc-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    flex: 1;
+  }
+
+  .lc-title { font-weight: 700; color: var(--white); font-size: 15px; margin-bottom: 6px; }
+  .lc-desc { font-size: 13px; color: #aaa; line-height: 1.6; }
+
+  /* ─── ROLES TABLE ─── */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .role-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .role-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .role-list { list-style: none; }
+
+  .role-list li {
+    font-size: 13px;
+    color: #bbb;
+    padding: 5px 0;
+    border-bottom: 1px solid #1e1e1e;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .role-list li::before { content: '▸'; color: var(--pink); flex-shrink: 0; margin-top: 1px; }
+  .role-list li:last-child { border-bottom: none; }
+
+  /* ─── INTERVIEW Q&A ─── */
+  .qa-list { display: flex; flex-direction: column; gap: 18px; }
+
+  .qa-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .qa-q {
+    padding: 18px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+  }
+
+  .qa-q:hover { background: rgba(245,200,66,.05); }
+
+  .q-badge {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    flex: 1;
+  }
+
+  .q-arrow {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform .2s;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .qa-item.open .q-arrow { transform: rotate(180deg); color: var(--gold); }
+
+  .qa-a {
+    display: none;
+    padding: 0 22px 20px 22px;
+    border-top: 1px solid var(--border);
+    margin-top: 0;
+  }
+
+  .qa-item.open .qa-a { display: block; }
+
+  .a-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-top: 16px;
+    margin-bottom: 10px;
+  }
+
+  .a-text { font-size: 13.5px; color: #c0c0c0; line-height: 1.7; }
+  .a-text strong { color: var(--gold); }
+  .a-text ul { padding-left: 20px; margin-top: 8px; }
+  .a-text ul li { margin-bottom: 5px; }
+
+  .tip-box {
+    background: rgba(76,175,137,.07);
+    border: 1px solid rgba(76,175,137,.2);
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #a0d4bc;
+  }
+
+  .tip-box strong { color: var(--green); }
+
+  /* ─── MARKET TRENDS ─── */
+  .trends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .trend-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .trend-icon { font-size: 26px; flex-shrink: 0; }
+  .trend-title { font-weight: 700; color: var(--white); font-size: 14px; margin-bottom: 6px; }
+  .trend-desc { font-size: 12.5px; color: #999; line-height: 1.55; }
+
+  /* ─── SECTION DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 36px 0;
+  }
+
+  .sub-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sub-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 30px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    header { padding: 16px 20px; }
+    .hero { padding: 48px 20px 40px; }
+    .main { padding: 32px 20px 60px; }
+    .tab-nav { padding: 0 20px; }
+    .header-badge { display: none; }
+    .lifecycle::before { display: none; }
+    .lc-step { flex-direction: column; gap: 10px; }
+    .sec-header { flex-direction: column; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <img src="1781029933374_image.png" alt="RKInfoTechLLC Logo">
+    <div class="header-text">
+      <h1>RKInfoTechLLC</h1>
+      <p>The Future Blooms in Code</p>
+    </div>
+  </div>
+  <div class="header-badge">18-Hour Training Program</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">// Class 1 · Session 1.5 Hours</p>
+  <h2>AI/ML Engineer<br><span>Interview Training</span></h2>
+  <p class="hero-sub">Master the foundations of Artificial Intelligence, Machine Learning, and the full ML lifecycle — built for interview success.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">18</span><span class="stat-label">Total Hours</span></div>
+    <div class="stat"><span class="stat-num">1</span><span class="stat-label">Class Today</span></div>
+    <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Interview Q&amp;As</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Interview Ready</span></div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" onclick="showTab('foundations')">🧠 AI vs ML vs DL</button>
+  <button class="tab-btn" onclick="showTab('mltypes')">📊 ML Types</button>
+  <button class="tab-btn" onclick="showTab('lifecycle')">🔄 ML Lifecycle</button>
+  <button class="tab-btn" onclick="showTab('roles')">👥 Roles</button>
+  <button class="tab-btn" onclick="showTab('trends')">📈 Market Trends</button>
+  <button class="tab-btn" onclick="showTab('interview')">🎯 Interview Q&amp;A</button>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ===== SECTION 1: FOUNDATIONS ===== -->
+  <section id="foundations" class="section active">
+    <div class="sec-header">
+      <div class="sec-icon">🧠</div>
+      <div>
+        <div class="sec-title">AI vs ML vs Deep Learning vs Generative AI</div>
+        <div class="sec-meta">Topic 1 · Core Concepts · Beginner Friendly</div>
+      </div>
+    </div>
+
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <div class="concept-tag">Level 1</div>
+        <div class="concept-title">Artificial Intelligence (AI)</div>
+        <div class="concept-body">
+          AI is the <strong>broadest concept</strong> — it refers to any technique that enables machines to <strong>mimic human intelligence</strong>. It includes everything from simple rule-based systems (if-else logic) to modern neural networks.<br><br>
+          Think of AI as the <strong>entire universe</strong>. The goal is to build machines that can reason, learn, understand language, perceive images, and make decisions like a human.
+          <br><br>
+          <strong>Examples:</strong> Chess engines, virtual assistants, recommendation systems.
+        </div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-tag">Level 2</div>
+        <div class="concept-title">Machine Learning (ML)</div>
+        <div class="concept-body">
+          ML is a <strong>subset of AI</strong>. Instead of explicitly programming rules, we give the machine <strong>data</strong> and let it learn patterns automatically.<br><br>
+          The key insight: <em>"Give data → machine finds the pattern → makes predictions."</em> No manual rule-writing needed.<br><br>
+          <strong>Examples:</strong> Spam filters, house price prediction, fraud detection.
+        </div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-tag">Level 3</div>
+        <div class="concept-title">Deep Learning (DL)</div>
+        <div class="concept-body">
+          DL is a <strong>subset of ML</strong> that uses <strong>artificial neural networks</strong> with many layers (hence "deep"). It is inspired by the human brain's neurons.<br><br>
+          Deep Learning shines on <strong>unstructured data</strong> — images, audio, text — where traditional ML struggles. It needs large amounts of data and GPUs.<br><br>
+          <strong>Examples:</strong> Face recognition, speech recognition, object detection.
+        </div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-tag">Level 4 – Latest</div>
+        <div class="concept-title">Generative AI (GenAI)</div>
+        <div class="concept-body">
+          GenAI is the <strong>newest frontier</strong> — a class of Deep Learning models that can <strong>generate new content</strong>: text, images, code, audio, and video.<br><br>
+          It uses architectures like <strong>Transformers</strong> (GPT, BERT), <strong>Diffusion Models</strong> (Stable Diffusion), and <strong>GANs</strong>.<br><br>
+          <strong>Examples:</strong> ChatGPT, DALL-E, GitHub Copilot, Midjourney.
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-heading">Hierarchy Comparison</div>
+
+    <div class="compare-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aspect</th>
+            <th>AI</th>
+            <th>ML</th>
+            <th>Deep Learning</th>
+            <th>Generative AI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Scope</td>
+            <td>Broadest field</td>
+            <td>Subset of AI</td>
+            <td>Subset of ML</td>
+            <td>Subset of DL</td>
+          </tr>
+          <tr>
+            <td>Data needed</td>
+            <td>Can use rules</td>
+            <td>Moderate data</td>
+            <td>Large data</td>
+            <td>Massive data</td>
+          </tr>
+          <tr>
+            <td>Hardware</td>
+            <td>CPU/minimal</td>
+            <td>CPU/GPU</td>
+            <td>GPU/TPU required</td>
+            <td>TPU/Cloud clusters</td>
+          </tr>
+          <tr>
+            <td>Interpretability</td>
+            <td>High (rule-based)</td>
+            <td>Moderate</td>
+            <td>Low (black box)</td>
+            <td>Very Low</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td>Decision/Action</td>
+            <td>Prediction/Class</td>
+            <td>Pattern/Label</td>
+            <td>New Content</td>
+          </tr>
+          <tr>
+            <td>Key Algorithms</td>
+            <td>Search, Logic</td>
+            <td>SVM, Trees, KNN</td>
+            <td>CNN, RNN, LSTM</td>
+            <td>GPT, Diffusion, GAN</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">
+      <strong>🎯 Interview Tip:</strong> Always explain the relationship as nested circles: AI ⊃ ML ⊃ Deep Learning ⊃ Generative AI. This one-liner impresses interviewers: <em>"All ML is AI, but not all AI is ML. All DL is ML, but not all ML is DL."</em>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: ML TYPES ===== -->
+  <section id="mltypes" class="section">
+    <div class="sec-header">
+      <div class="sec-icon">📊</div>
+      <div>
+        <div class="sec-title">Types of Machine Learning</div>
+        <div class="sec-meta">Topic 2 · Supervised · Unsupervised · Reinforcement Learning</div>
+      </div>
+    </div>
+
+    <div class="ml-types-grid">
+      <div class="ml-type-card supervised">
+        <div class="type-accent"></div>
+        <div class="type-label">Type 01</div>
+        <div class="type-title">Supervised Learning</div>
+        <div class="type-body">
+          The model is trained on <strong>labeled data</strong> — every input has a corresponding correct output. The algorithm learns the mapping function from input to output. Think of a teacher supervising a student.<br><br>
+          <strong>Two main tasks:</strong><br>
+          • <strong>Classification</strong> – predict a category (spam/not spam, disease/no disease)<br>
+          • <strong>Regression</strong> – predict a continuous value (house price, stock value)
+        </div>
+        <div class="type-examples">
+          <span class="tag">Linear Regression</span>
+          <span class="tag">Logistic Regression</span>
+          <span class="tag">Decision Trees</span>
+          <span class="tag">Random Forest</span>
+          <span class="tag">SVM</span>
+          <span class="tag">XGBoost</span>
+        </div>
+        <div class="type-body"><strong>Real-world uses:</strong> Email spam detection, credit scoring, image classification, medical diagnosis.</div>
+      </div>
+
+      <div class="ml-type-card unsupervised">
+        <div class="type-accent"></div>
+        <div class="type-label">Type 02</div>
+        <div class="type-title">Unsupervised Learning</div>
+        <div class="type-body">
+          No labeled data — the model finds <strong>hidden patterns or groupings</strong> in the data on its own. Like giving a child a pile of toys and letting them sort by shape, color, or size without instructions.<br><br>
+          <strong>Main tasks:</strong><br>
+          • <strong>Clustering</strong> – group similar data points (customer segments)<br>
+          • <strong>Dimensionality Reduction</strong> – compress features while retaining information<br>
+          • <strong>Association</strong> – find rules between items (market basket analysis)
+        </div>
+        <div class="type-examples">
+          <span class="tag">K-Means</span>
+          <span class="tag">DBSCAN</span>
+          <span class="tag">PCA</span>
+          <span class="tag">Autoencoders</span>
+          <span class="tag">t-SNE</span>
+        </div>
+        <div class="type-body"><strong>Real-world uses:</strong> Customer segmentation, anomaly detection, topic modeling, recommendation engines.</div>
+      </div>
+
+      <div class="ml-type-card rl">
+        <div class="type-accent"></div>
+        <div class="type-label">Type 03</div>
+        <div class="type-title">Reinforcement Learning</div>
+        <div class="type-body">
+          An <strong>agent</strong> learns by interacting with an <strong>environment</strong>, taking actions, and receiving <strong>rewards or penalties</strong>. It learns the best strategy (policy) to maximize cumulative reward. Like training a dog — reward good behavior, ignore bad.<br><br>
+          <strong>Key components:</strong><br>
+          • <strong>Agent</strong> – the learner/decision maker<br>
+          • <strong>Environment</strong> – what the agent interacts with<br>
+          • <strong>Reward</strong> – feedback signal (+/- points)<br>
+          • <strong>Policy</strong> – strategy the agent follows
+        </div>
+        <div class="type-examples">
+          <span class="tag">Q-Learning</span>
+          <span class="tag">DQN</span>
+          <span class="tag">PPO</span>
+          <span class="tag">Actor-Critic</span>
+          <span class="tag">RLHF</span>
+        </div>
+        <div class="type-body"><strong>Real-world uses:</strong> Game playing (AlphaGo), robotics, self-driving cars, ChatGPT fine-tuning (RLHF).</div>
+      </div>
+    </div>
+
+    <div class="sub-heading">Quick Comparison at a Glance</div>
+
+    <div class="compare-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th>Supervised</th>
+            <th>Unsupervised</th>
+            <th>Reinforcement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Data type</td>
+            <td>Labeled</td>
+            <td>Unlabeled</td>
+            <td>No fixed dataset</td>
+          </tr>
+          <tr>
+            <td>Feedback</td>
+            <td>Direct (labels)</td>
+            <td>No feedback</td>
+            <td>Reward / Penalty</td>
+          </tr>
+          <tr>
+            <td>Goal</td>
+            <td>Predict output</td>
+            <td>Find structure</td>
+            <td>Maximize reward</td>
+          </tr>
+          <tr>
+            <td>Difficulty</td>
+            <td>Easier to evaluate</td>
+            <td>Hard to evaluate</td>
+            <td>Most complex</td>
+          </tr>
+          <tr>
+            <td>Use case example</td>
+            <td>Fraud detection</td>
+            <td>Customer clusters</td>
+            <td>Game AI</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: ML LIFECYCLE ===== -->
+  <section id="lifecycle" class="section">
+    <div class="sec-header">
+      <div class="sec-icon">🔄</div>
+      <div>
+        <div class="sec-title">End-to-End ML Lifecycle</div>
+        <div class="sec-meta">Topic 3 · Full Pipeline · From Problem to Production</div>
+      </div>
+    </div>
+
+    <p style="color:#aaa; font-size:14px; margin-bottom:32px;">
+      Every machine learning project follows a structured lifecycle. Understanding this end-to-end pipeline is essential — interviewers frequently ask you to walk through it.
+    </p>
+
+    <div class="lifecycle">
+      <div class="lc-step">
+        <div class="lc-num">01</div>
+        <div class="lc-content">
+          <div class="lc-title">Problem Definition &amp; Business Understanding</div>
+          <div class="lc-desc">Define what problem you are solving. Is it classification, regression, or clustering? What does success look like? Define KPIs and success metrics. Talk to stakeholders. <strong>This step is the most important</strong> — a wrong problem definition wastes all downstream effort.</div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">02</div>
+        <div class="lc-content">
+          <div class="lc-title">Data Collection &amp; Acquisition</div>
+          <div class="lc-desc">Gather data from relevant sources — databases, APIs, web scraping, IoT sensors, surveys. Understand data availability, volume, variety, and quality. Consider data privacy and legal compliance (GDPR). <strong>More quality data = better models.</strong></div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">03</div>
+        <div class="lc-content">
+          <div class="lc-title">Exploratory Data Analysis (EDA)</div>
+          <div class="lc-desc">Understand the data deeply through statistics and visualizations. Check distributions, correlations, outliers, class imbalances, and missing values. Tools: Pandas, Seaborn, Matplotlib. <strong>EDA reveals hidden insights</strong> that guide feature engineering and model selection.</div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">04</div>
+        <div class="lc-content">
+          <div class="lc-title">Data Preprocessing &amp; Cleaning</div>
+          <div class="lc-desc">Handle missing values (imputation or removal), encode categorical variables, scale/normalize numeric features, handle outliers, remove duplicates. <strong>"Garbage in, garbage out"</strong> — clean data is non-negotiable. This step typically takes 60–80% of total project time.</div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">05</div>
+        <div class="lc-content">
+          <div class="lc-title">Feature Engineering &amp; Selection</div>
+          <div class="lc-desc">Create new meaningful features from existing data. Remove irrelevant or redundant features. Techniques: PCA, feature importance from tree models, correlation analysis, RFE. <strong>Good features often matter more than the choice of algorithm.</strong></div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">06</div>
+        <div class="lc-content">
+          <div class="lc-title">Model Selection &amp; Training</div>
+          <div class="lc-desc">Choose appropriate algorithms based on problem type, data size, and interpretability needs. Split data into train/validation/test sets. Train models, tune hyperparameters (Grid Search, Random Search, Bayesian Optimization). <strong>Start simple, then increase complexity.</strong></div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">07</div>
+        <div class="lc-content">
+          <div class="lc-title">Model Evaluation</div>
+          <div class="lc-desc">Evaluate model performance using appropriate metrics: Accuracy, Precision, Recall, F1, AUC-ROC (classification); MAE, RMSE, R² (regression). Check for overfitting/underfitting using learning curves. <strong>Never evaluate on training data.</strong></div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">08</div>
+        <div class="lc-content">
+          <div class="lc-title">Model Deployment</div>
+          <div class="lc-desc">Package the model (pickle, ONNX, TensorFlow SavedModel). Expose it via REST API (Flask, FastAPI) or integrate into an application. Deploy on cloud (AWS SageMaker, Azure ML, GCP Vertex AI) or on-premise. <strong>A model in production is worth infinitely more than one in a notebook.</strong></div>
+        </div>
+      </div>
+
+      <div class="lc-step">
+        <div class="lc-num">09</div>
+        <div class="lc-content">
+          <div class="lc-title">Monitoring &amp; Maintenance</div>
+          <div class="lc-desc">Monitor model performance over time. Watch for <strong>data drift</strong> (input distribution changes) and <strong>concept drift</strong> (relationship between input and output changes). Retrain with new data periodically. Set up alerting dashboards. <strong>Models degrade over time</strong> without maintenance — this is MLOps.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: ROLES ===== -->
+  <section id="roles" class="section">
+    <div class="sec-header">
+      <div class="sec-icon">👥</div>
+      <div>
+        <div class="sec-title">AI/ML Roles — Who Does What?</div>
+        <div class="sec-meta">Topic 4 · Data Scientist vs ML Engineer vs AI Engineer</div>
+      </div>
+    </div>
+
+    <p style="color:#aaa; font-size:14px; margin-bottom:28px;">
+      These three roles are often confused. Understanding the distinctions is critical for positioning yourself correctly in interviews and on your resume.
+    </p>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-title">📊 Data Scientist</div>
+        <ul class="role-list">
+          <li>Focuses on <strong>insights and analysis</strong> from data</li>
+          <li>Heavy statistics and mathematics background</li>
+          <li>Builds models to answer business questions</li>
+          <li>Works in Jupyter Notebooks, R, Python</li>
+          <li>Cares less about production code quality</li>
+          <li>Creates reports and visualizations for stakeholders</li>
+          <li>Explores data using EDA techniques</li>
+          <li>Skills: Statistics, SQL, Python, Tableau, ML algorithms</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <div class="role-title">⚙️ ML Engineer</div>
+        <ul class="role-list">
+          <li>Focuses on <strong>building &amp; deploying ML systems</strong></li>
+          <li>Strong software engineering + ML knowledge</li>
+          <li>Takes Data Scientist's models to production</li>
+          <li>Writes production-grade, scalable code</li>
+          <li>Builds data pipelines and training infrastructure</li>
+          <li>Optimizes model for speed, latency, and cost</li>
+          <li>Works with MLOps tools (MLflow, Kubeflow)</li>
+          <li>Skills: Python, Docker, Kubernetes, APIs, cloud</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <div class="role-title">🤖 AI Engineer</div>
+        <ul class="role-list">
+          <li>Focuses on <strong>building AI-powered applications</strong></li>
+          <li>Works with pre-trained LLMs and GenAI APIs</li>
+          <li>Designs prompts, RAG systems, and AI agents</li>
+          <li>Integrates AI into products (chatbots, copilots)</li>
+          <li>Broader application focus than pure ML</li>
+          <li>Works with LangChain, OpenAI API, HuggingFace</li>
+          <li>May not train models from scratch</li>
+          <li>Skills: LLMs, APIs, prompt engineering, vector DBs</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-heading">Side-by-Side Comparison</div>
+
+    <div class="compare-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Data Scientist</th>
+            <th>ML Engineer</th>
+            <th>AI Engineer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primary focus</td>
+            <td>Insights from data</td>
+            <td>ML systems at scale</td>
+            <td>AI-powered apps</td>
+          </tr>
+          <tr>
+            <td>Coding depth</td>
+            <td>Moderate (analysis)</td>
+            <td>High (production)</td>
+            <td>Moderate (integration)</td>
+          </tr>
+          <tr>
+            <td>Model training</td>
+            <td>Yes (experiments)</td>
+            <td>Yes (at scale)</td>
+            <td>Rarely (uses APIs)</td>
+          </tr>
+          <tr>
+            <td>Deployment</td>
+            <td>Rarely</td>
+            <td>Core responsibility</td>
+            <td>Yes (as product)</td>
+          </tr>
+          <tr>
+            <td>Math/Stats depth</td>
+            <td>Very High</td>
+            <td>Medium</td>
+            <td>Low–Medium</td>
+          </tr>
+          <tr>
+            <td>Industry demand</td>
+            <td>High</td>
+            <td>Very High</td>
+            <td>Rapidly Growing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">
+      <strong>🎯 Interview Tip:</strong> When asked "What's the difference between a Data Scientist and ML Engineer?", say: <em>"A Data Scientist finds the insights and builds prototype models. An ML Engineer takes those models and builds scalable, production-ready systems around them — it's the difference between a research scientist and a software engineer."</em>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: MARKET TRENDS ===== -->
+  <section id="trends" class="section">
+    <div class="sec-header">
+      <div class="sec-icon">📈</div>
+      <div>
+        <div class="sec-title">Current AI/ML Market Trends</div>
+        <div class="sec-meta">Topic 5 · Industry Landscape · 2024–2025</div>
+      </div>
+    </div>
+
+    <div class="trends-grid">
+      <div class="trend-card">
+        <div class="trend-icon">🤖</div>
+        <div>
+          <div class="trend-title">Large Language Models (LLMs)</div>
+          <div class="trend-desc">GPT-4, Claude, Gemini, Llama — LLMs are transforming every industry. Demand for engineers who can fine-tune, deploy, and build on top of LLMs is exploding.</div>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-icon">🔧</div>
+        <div>
+          <div class="trend-title">MLOps &amp; LLMOps</div>
+          <div class="trend-desc">Operationalizing ML models is now a dedicated discipline. MLflow, Kubeflow, Weights &amp; Biases, and LangSmith are in high demand for managing model lifecycles.</div>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-icon">📚</div>
+        <div>
+          <div class="trend-title">RAG &amp; Agentic AI</div>
+          <div class="trend-desc">Retrieval-Augmented Generation (RAG) and autonomous AI agents (using tools, memory, planning) are the hottest skills. LangChain, LlamaIndex, AutoGen are key frameworks.</div>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-icon">☁️</div>
+        <div>
+          <div class="trend-title">Cloud AI Services</div>
+          <div class="trend-desc">AWS SageMaker, Azure ML, GCP Vertex AI — every company is moving ML to the cloud. Cloud AI certifications and hands-on experience are highly valued in interviews.</div>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-icon">🔒</div>
+        <div>
+          <div class="trend-title">Responsible AI &amp; AI Safety</div>
+          <div class="trend-desc">Bias detection, model explainability (SHAP, LIME), fairness, and compliance (EU AI Act) are becoming mandatory skills, especially in finance and healthcare.</div>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-icon">⚡</div>
+        <div>
+          <div class="trend-title">Edge AI &amp; On-Device ML</div>
+          <div class="trend-desc">Running ML models on mobile and IoT devices (TensorFlow Lite, ONNX, Apple Core ML). Demand is growing in healthcare wearables, autonomous vehicles, and smart devices.</div>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-icon">🎨</div>
+        <div>
+          <div class="trend-title">Multimodal AI</div>
+          <div class="trend-desc">Models that process text, images, audio, and video together (GPT-4V, Gemini Ultra). Building multimodal applications is an emerging and very high-demand skill.</div>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-icon">📊</div>
+        <div>
+          <div class="trend-title">Vector Databases</div>
+          <div class="trend-desc">Pinecone, Weaviate, Chroma, Qdrant — essential for building AI search and RAG systems. Every company building with LLMs needs vector storage knowledge.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>🎯 Interview Tip:</strong> When asked about market trends, always mention <em>LLMs, RAG, MLOps, and Responsible AI</em> as the four pillars of the current AI landscape. Bonus points if you can name a specific tool for each.
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: INTERVIEW Q&A ===== -->
+  <section id="interview" class="section">
+    <div class="sec-header">
+      <div class="sec-icon">🎯</div>
+      <div>
+        <div class="sec-title">Interview Questions &amp; Model Answers</div>
+        <div class="sec-meta">Class 1 Focus · 12 Most Asked Questions with Full Answers</div>
+      </div>
+    </div>
+
+    <div class="qa-list">
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q1</span>
+          <span class="q-text">What is the difference between AI, Machine Learning, and Deep Learning?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>AI (Artificial Intelligence)</strong> is the broadest field — it's the science of making machines simulate human intelligence. It includes everything from hard-coded rules to learning systems.<br><br>
+            <strong>Machine Learning</strong> is a subset of AI where we don't manually program rules. Instead, we feed the machine data and it automatically learns patterns. For example, a spam filter learns what spam looks like from thousands of emails.<br><br>
+            <strong>Deep Learning</strong> is a subset of ML using multi-layer neural networks. It's especially powerful for unstructured data — images, speech, and text — and is the foundation of modern AI breakthroughs.<br><br>
+            The relationship is nested: <strong>AI ⊃ ML ⊃ Deep Learning ⊃ Generative AI</strong>. Every Deep Learning system is ML, but not every ML system uses Deep Learning.
+            <div class="tip-box"><strong>Bonus:</strong> Mention that traditional ML works well on structured/tabular data, while DL excels on unstructured data (images, text, audio).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q2</span>
+          <span class="q-text">Explain the complete Machine Learning lifecycle end-to-end.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            The ML lifecycle has 9 key stages:<br><br>
+            <ul>
+              <li><strong>Problem Definition</strong> – Define what you're solving, success metrics, and business impact.</li>
+              <li><strong>Data Collection</strong> – Gather data from APIs, databases, sensors, or web sources.</li>
+              <li><strong>EDA (Exploratory Data Analysis)</strong> – Understand distributions, correlations, outliers.</li>
+              <li><strong>Data Preprocessing</strong> – Handle missing values, encode categories, scale features.</li>
+              <li><strong>Feature Engineering</strong> – Create new features; select the most important ones.</li>
+              <li><strong>Model Training</strong> – Choose an algorithm, split data, train and tune hyperparameters.</li>
+              <li><strong>Model Evaluation</strong> – Measure performance using appropriate metrics (F1, AUC, RMSE).</li>
+              <li><strong>Deployment</strong> – Serve the model via REST API or cloud service to real users.</li>
+              <li><strong>Monitoring</strong> – Watch for data drift, concept drift, and performance degradation.</li>
+            </ul>
+            <div class="tip-box"><strong>Bonus:</strong> Mention that data preprocessing alone typically takes 60–80% of total project time. Interviewers love this real-world insight.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q3</span>
+          <span class="q-text">What is the difference between supervised, unsupervised, and reinforcement learning?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>Supervised Learning</strong> trains on labeled data — each input has a known output. The model learns to predict outputs for new inputs. Examples: predicting house prices (regression), classifying emails as spam (classification).<br><br>
+            <strong>Unsupervised Learning</strong> works on unlabeled data and discovers hidden structure. No teacher — the algorithm groups similar data points or reduces dimensions on its own. Examples: customer segmentation with K-Means, anomaly detection.<br><br>
+            <strong>Reinforcement Learning</strong> is completely different — an agent learns by interacting with an environment. It takes actions, receives rewards or penalties, and learns a policy to maximize long-term reward. Example: AlphaGo, training a robot to walk.<br><br>
+            <strong>Key distinction:</strong> Supervised = labeled data; Unsupervised = no labels; Reinforcement = reward signal through interaction.
+            <div class="tip-box"><strong>Bonus:</strong> Mention Semi-Supervised Learning (small labeled + large unlabeled) and Self-Supervised Learning (used in LLMs like GPT) as advanced variations.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q4</span>
+          <span class="q-text">What is Generative AI, and how does it differ from traditional ML?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>Traditional ML</strong> is <em>discriminative</em> — it learns to classify or predict based on existing patterns. It answers: "Is this email spam?" or "What is the price?"<br><br>
+            <strong>Generative AI</strong> is <em>generative</em> — it learns the underlying data distribution and can create new, original content: text, images, code, audio, video.<br><br>
+            <strong>Key architectures behind GenAI:</strong><br>
+            <ul>
+              <li><strong>Transformers</strong> (GPT, BERT, T5) – generate text, translate languages, answer questions</li>
+              <li><strong>Diffusion Models</strong> (Stable Diffusion, DALL-E) – generate images from noise</li>
+              <li><strong>GANs</strong> (Generative Adversarial Networks) – generator vs discriminator, creates realistic images/videos</li>
+              <li><strong>VAEs</strong> (Variational Autoencoders) – learn latent representations for generation</li>
+            </ul>
+            <div class="tip-box"><strong>Bonus:</strong> Mention RLHF (Reinforcement Learning from Human Feedback) — the technique that turns base LLMs into helpful assistants like ChatGPT.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q5</span>
+          <span class="q-text">What is overfitting and underfitting? How do you handle them?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>Overfitting</strong> occurs when the model learns the training data too well — including noise — and performs poorly on new, unseen data. High train accuracy, low test accuracy.<br><br>
+            <strong>Underfitting</strong> occurs when the model is too simple to capture the patterns in the data. Both train and test accuracy are low.<br><br>
+            <strong>Solutions for Overfitting:</strong>
+            <ul>
+              <li>Regularization (L1/Lasso, L2/Ridge) – penalizes large weights</li>
+              <li>Dropout (in neural networks) – randomly turns off neurons during training</li>
+              <li>Cross-validation – use k-fold CV to get reliable performance estimates</li>
+              <li>Early stopping – stop training when validation loss stops improving</li>
+              <li>More training data or data augmentation</li>
+            </ul>
+            <strong>Solutions for Underfitting:</strong>
+            <ul>
+              <li>Use a more complex model (deeper network, more features)</li>
+              <li>Reduce regularization</li>
+              <li>Train for more epochs</li>
+              <li>Add more relevant features</li>
+            </ul>
+            <div class="tip-box"><strong>Bias-Variance Tradeoff:</strong> Underfitting = high bias; Overfitting = high variance. The goal is to minimize both simultaneously — this is called the bias-variance tradeoff.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q6</span>
+          <span class="q-text">What is data drift and concept drift? Why do they matter in production?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>Data Drift (Covariate Shift)</strong> happens when the statistical distribution of the <em>input features</em> changes over time, but the relationship between features and target remains the same. Example: a fraud detection model trained on data from 2022 may receive very different transaction patterns in 2025.<br><br>
+            <strong>Concept Drift</strong> is more serious — the <em>relationship between inputs and outputs</em> changes over time. Example: what "normal" credit card behavior looks like changed completely during COVID-19.<br><br>
+            <strong>Why it matters:</strong> Models trained on historical data become stale. Without monitoring, you may serve wrong predictions without knowing it — which can be catastrophic in finance, healthcare, or security.<br><br>
+            <strong>Solutions:</strong>
+            <ul>
+              <li>Continuous monitoring dashboards (feature distributions, prediction distributions)</li>
+              <li>Statistical tests: Kolmogorov-Smirnov test, PSI (Population Stability Index)</li>
+              <li>Automated retraining pipelines triggered by drift detection</li>
+              <li>Canary deployments and A/B testing of new model versions</li>
+            </ul>
+            <div class="tip-box"><strong>MLOps connection:</strong> This is exactly why MLOps exists — to handle model monitoring and retraining systematically. Mention tools like Evidently AI, Arize, WhyLabs.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q7</span>
+          <span class="q-text">What is the difference between a Data Scientist, ML Engineer, and AI Engineer?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>Data Scientist:</strong> Focuses on <em>extracting insights from data</em>. Heavy statistics, EDA, and building prototype models. Output is usually a report, dashboard, or Jupyter notebook. Strong in math/stats; weaker in software engineering.<br><br>
+            <strong>ML Engineer:</strong> Focuses on <em>building scalable, production-ready ML systems</em>. Takes the Data Scientist's work and turns it into reliable software: APIs, pipelines, batch processing. Strong in both ML and software engineering. Works with MLOps tools.<br><br>
+            <strong>AI Engineer:</strong> Focuses on <em>building AI-powered products and applications</em>. Works primarily with pre-trained models (LLMs), APIs, and frameworks like LangChain. Builds chatbots, AI agents, RAG pipelines. Less focus on training models from scratch.<br><br>
+            <strong>Simple analogy:</strong> Data Scientist = researcher, ML Engineer = manufacturing engineer, AI Engineer = product builder.
+            <div class="tip-box"><strong>Tip:</strong> Position yourself clearly in interviews. If you're applying for an ML Engineer role, emphasize deployment, scalability, and pipelines over EDA and statistics.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q8</span>
+          <span class="q-text">What evaluation metrics would you use for a classification problem vs regression?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>Classification Metrics:</strong>
+            <ul>
+              <li><strong>Accuracy</strong> – % of correct predictions. Good when classes are balanced.</li>
+              <li><strong>Precision</strong> – Of all positives predicted, how many are actually positive? (Minimize false positives)</li>
+              <li><strong>Recall (Sensitivity)</strong> – Of all actual positives, how many did we catch? (Minimize false negatives)</li>
+              <li><strong>F1 Score</strong> – Harmonic mean of Precision and Recall. Best for imbalanced datasets.</li>
+              <li><strong>AUC-ROC</strong> – How well the model distinguishes between classes across all thresholds.</li>
+            </ul>
+            <strong>Regression Metrics:</strong>
+            <ul>
+              <li><strong>MAE (Mean Absolute Error)</strong> – Average absolute difference. Robust to outliers.</li>
+              <li><strong>MSE (Mean Squared Error)</strong> – Average squared difference. Penalizes large errors.</li>
+              <li><strong>RMSE</strong> – Root of MSE. Same unit as target variable.</li>
+              <li><strong>R² (R-Squared)</strong> – How much variance the model explains. 1 is perfect, 0 is no better than mean.</li>
+            </ul>
+            <div class="tip-box"><strong>Key insight:</strong> For fraud detection (imbalanced classes), never use accuracy alone — use F1 or AUC-ROC. Interviewers love this nuance.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q9</span>
+          <span class="q-text">What is Feature Engineering? Why is it important?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            Feature Engineering is the process of using domain knowledge to <strong>create, transform, or select input features</strong> that help the model learn better and generalize well.<br><br>
+            <strong>Techniques include:</strong>
+            <ul>
+              <li><strong>Creation:</strong> Combining features (e.g., age × income = wealth index), extracting parts of dates (hour, day of week)</li>
+              <li><strong>Transformation:</strong> Log transform to handle skewed distributions, polynomial features for non-linear relationships</li>
+              <li><strong>Encoding:</strong> One-hot encoding, label encoding, target encoding for categorical variables</li>
+              <li><strong>Scaling:</strong> Min-Max normalization, StandardScaler (z-score) for algorithms sensitive to scale (SVM, KNN)</li>
+              <li><strong>Selection:</strong> Removing low-variance features, using SHAP values or feature importance from trees</li>
+            </ul>
+            <strong>Why it matters:</strong> A well-engineered feature set can make a simple model outperform a complex one. The famous quote: <em>"Applied ML is mostly feature engineering."</em>
+            <div class="tip-box"><strong>Real-world tip:</strong> In LLM/GenAI applications, "feature engineering" has evolved to "prompt engineering" — designing inputs that maximize model performance.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q10</span>
+          <span class="q-text">What is cross-validation and why do we use it?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            <strong>Cross-validation</strong> is a technique to <em>reliably estimate how well a model will perform on unseen data</em>. Instead of using one fixed train/test split (which can be lucky or unlucky), we rotate through multiple splits.<br><br>
+            <strong>K-Fold Cross-Validation (most common):</strong>
+            <ul>
+              <li>Split data into K equal folds (typically K=5 or K=10)</li>
+              <li>Train on K-1 folds, validate on the remaining fold</li>
+              <li>Repeat K times, each time using a different fold as validation</li>
+              <li>Final score = average of all K validation scores</li>
+            </ul>
+            <strong>Variants:</strong>
+            <ul>
+              <li><strong>Stratified K-Fold</strong> – preserves class distribution in each fold. Use for imbalanced datasets.</li>
+              <li><strong>Leave-One-Out (LOO)</strong> – K = number of samples. Very thorough but computationally expensive.</li>
+              <li><strong>Time Series Split</strong> – respects temporal order, never lets future data leak into training.</li>
+            </ul>
+            <div class="tip-box"><strong>Key point:</strong> Cross-validation helps detect overfitting and gives a more robust estimate of model performance. Always mention it when asked about model evaluation.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q11</span>
+          <span class="q-text">How would you handle a highly imbalanced dataset?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            Class imbalance is when one class is heavily underrepresented — e.g., 99% normal transactions vs 1% fraud. A naive model can achieve 99% accuracy by always predicting the majority class, which is useless.<br><br>
+            <strong>Solutions at the data level:</strong>
+            <ul>
+              <li><strong>Oversampling</strong> – duplicate minority class samples. Better: <strong>SMOTE</strong> (Synthetic Minority Over-sampling Technique) — generates synthetic samples.</li>
+              <li><strong>Undersampling</strong> – remove majority class samples to balance. Risk: losing information.</li>
+              <li><strong>Combination</strong> – use both (SMOTE + Tomek Links)</li>
+            </ul>
+            <strong>Solutions at the algorithm level:</strong>
+            <ul>
+              <li><strong>Class weights</strong> – set class_weight='balanced' in sklearn, penalizes misclassifying minority class more.</li>
+              <li><strong>Threshold adjustment</strong> – lower the decision threshold below 0.5 to catch more positives.</li>
+              <li><strong>Use appropriate metrics</strong> – F1, AUC-ROC, Precision-Recall curve instead of accuracy.</li>
+            </ul>
+            <div class="tip-box"><strong>Interview structure:</strong> Always start by saying "First I would not use accuracy as my metric." This signals maturity and domain understanding immediately.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          <span class="q-badge">Q12</span>
+          <span class="q-text">Describe your understanding of the current AI/ML market. What skills are most in demand?</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-a">
+          <div class="a-label">// Model Answer</div>
+          <div class="a-text">
+            The AI/ML market is currently experiencing its fastest growth phase driven by the <strong>LLM revolution</strong> post-ChatGPT (2022–present).<br><br>
+            <strong>Most in-demand skills right now:</strong>
+            <ul>
+              <li><strong>LLM Engineering</strong> – Fine-tuning, RAG pipelines, prompt engineering (OpenAI, Anthropic, HuggingFace)</li>
+              <li><strong>MLOps</strong> – End-to-end ML pipelines, model monitoring, CI/CD for ML (MLflow, Kubeflow, SageMaker)</li>
+              <li><strong>Cloud AI</strong> – AWS, Azure, GCP ML services and certifications</li>
+              <li><strong>Agentic AI</strong> – Building autonomous AI agents (LangChain, AutoGen, CrewAI)</li>
+              <li><strong>Vector Databases</strong> – Pinecone, Weaviate, Chroma for similarity search and RAG</li>
+              <li><strong>Python + ML libraries</strong> – PyTorch, TensorFlow, scikit-learn, Pandas remain foundational</li>
+            </ul>
+            <strong>Emerging trends:</strong> Multimodal AI, AI safety/alignment, Edge AI, and Responsible AI compliance.<br><br>
+            <strong>Industry adoption:</strong> Every Fortune 500 company is now building AI capabilities, creating massive demand for engineers who can bridge the gap between research and production.
+            <div class="tip-box"><strong>Tip:</strong> Show you follow the space actively. Mention a recent model release, paper, or tool you've been exploring. Curiosity signals high performance potential.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end qa-list -->
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>AI/ML Interview Training Program · Class 1 of 12 · 18-Hour Curriculum</p>
+  <p style="margin-top:8px;">Powered by <span>RKInfoTechLLC</span> · <em>The Future Blooms in Code</em></p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const btns = document.querySelectorAll('.tab-btn');
+    const tabMap = {foundations:0, mltypes:1, lifecycle:2, roles:3, trends:4, interview:5};
+    btns[tabMap[id]].classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function toggleQA(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
